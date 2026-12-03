@@ -77,3 +77,8 @@ En la pantalla correpondiente al listado de iniciativas/leads, debes hacer lo si
 3. Paso 3:
    1. Creamos un nuevo presupuesto, creando un nuevo cliente a partir de los datos de contacto de la oportunidad.
    2. Enviamos el presupuesto por correo electrónico (Puedes consultar la recepción del correo accediendo a [http://localhost:8082/](http://localhost:8082/)). 
+
+## Inteligencia artivifial
+1. ¿Qué mejora crees que puede proporcionar el uso de inteligencia artificial en el módulo de CRM?
+2. ¿Ha dado o va a dar Odoo algún paso addelante en este área? ¿Con qué funcionalidades y en qué versión?
+3. Si nuestro actual cliente estuviera limitado a mantener su instalación de Odoo 17, ¿qué opción/es se le pueden sugerir para conectar su CRM a ChatGPT?
