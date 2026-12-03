@@ -6,7 +6,7 @@
 3. Configura Español/España.
 4. Habilita el uso de **datos de prueba**.
 
-![Creacion base de datos](./fotos/Selección_001.png)
+![Creacion base de datos](./fotos/casa/001.png)
 
 
 ## Instalación de módulos
@@ -20,13 +20,16 @@
 ![Creacion base de datos](./fotos/Selección_021.png)
 ![Creacion base de datos](./fotos/Selección_022.png)
 ![Creacion base de datos](./fotos/Selección_023.png)
+![Creacion base de datos](./fotos/casa/004.png)
 
 ## Composición de los equipos de ventas
 1. Creamos dos equipos de ventas nuevos:
    1. Equipo de preventa, encargado de generar leads.
    ![Creacion base de datos](./fotos/Selección_015.png)
+
    2. Equipo de ventas, encargado de gestionar el flujo de CRM y presupuestos.
    ![Creacion base de datos](./fotos/Selección_011.png)
+
 2. El administrador será miembro de ambos equipos y lider del equipo de ventas. (Configurar pertenecer a varios grupos).
 ![Creacion base de datos](./fotos/Selección_016.png)  
 1. Un nuevo usuario **comercial-XX** con el email **comercial-XX@canaveral.sge** será miembro y líder del equipo de preventa.
@@ -36,6 +39,7 @@
 El fichero ```LeadOportunidad (crm.lead) .csv``` contiene datos de centros educativos de la Región de Murcia en los que se imparten enseñanzas de Ciclos Formativos de Grado Superiro. Se trata de un fichero CSV codificado en **UTF-8**, con valores separados por comas en el que la primera fila son sus encabezados.
 
 1. El fichero ha sido generado por un sistema externo y viene perparado para poder ser usado en Odoo excepto por el campo con etiqueta ```Imagen URL```, que no viene en el modelo de datos relativo a iniciativas de CRM y sonsidera crear en el modelo un campo personalizado llamado ```x_url_imagen```, con etiqueta ```ImagenURL``` y de tipo Carácter.
+  1. Entramos en 
 2. Una vez hecho, podremos importar el fichero csv con las nuevas iniciativas.
 
 ### Importar los datos
