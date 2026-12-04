@@ -31,35 +31,72 @@
    ![Creacion base de datos](./fotos/Selección_011.png)
 
 2. El administrador será miembro de ambos equipos y lider del equipo de ventas. (Configurar pertenecer a varios grupos).
-![Creacion base de datos](./fotos/Selección_016.png)  
+![Permitir pertenencia a varios grupos](./fotos/Selección_016.png)
+![Asignar el usuario administrador al eqiupo de ventas](./fotos/Selección_013.png)
+![Asignar el usuario administrador al equipo de preventas](./fotos/Selección_015.png)
 1. Un nuevo usuario **comercial-XX** con el email **comercial-XX@canaveral.sge** será miembro y líder del equipo de preventa.
-![Creacion base de datos](./fotos/Selección_007.png)
+![Crear nuevo usuario](./fotos/Selección_007.png)
+![Asignar el usuario comercial al equipo de preventas](./fotos/Selección_015.png)
+
 
 ## Generación de las iniciativas
 El fichero ```LeadOportunidad (crm.lead) .csv``` contiene datos de centros educativos de la Región de Murcia en los que se imparten enseñanzas de Ciclos Formativos de Grado Superiro. Se trata de un fichero CSV codificado en **UTF-8**, con valores separados por comas en el que la primera fila son sus encabezados.
 
 1. El fichero ha sido generado por un sistema externo y viene perparado para poder ser usado en Odoo excepto por el campo con etiqueta ```Imagen URL```, que no viene en el modelo de datos relativo a iniciativas de CRM y sonsidera crear en el modelo un campo personalizado llamado ```x_url_imagen```, con etiqueta ```ImagenURL``` y de tipo Carácter.
-  1. Entramos en 
+  1. Entramos en ```Tecnico > Estructura de la base de datos > Campos```
+   ![Tecnico > Estructura de la base de datos > Campos](./fotos/casa/005.png)
+  2. Añadimos el campo nuevo
+   ![Tecnico > Estructura de la base de datos > Campos](./fotos/casa/006.png)
+   ![Datos del campo](./fotos/casa/0057.png)
 2. Una vez hecho, podremos importar el fichero csv con las nuevas iniciativas.
 
 ### Importar los datos
 En la pantalla correpondiente al listado de iniciativas/leads, debes hacer lo siguiente:
 1. Ir a menú acciones (rueda de engranajes)
+   ![Indicamos que queremos importar un nuevo archivo](./fotos/casa/008.png)
 2. Pulsar importar archivo
+   ![Indicamos que queremos importar un nuevo archivo](./fotos/casa/009.png)
 3. Pulsar subir archivo
+   ![Indicamos que queremos subir un fichero con los datos](./fotos/casa/010.png)
 4. Seleccionar el fichero
+   ![Indicamos el fichero que contiene los datos](./fotos/casa/011.png)
 5. Pulsar importar
 
 ## Personalización del módulo CRM
-1. Además de haber incorporado un nuevo campo personalizado en el modelo de datos de iniciativas, crearemos un campo personalizado ```x_city_sanitizez```, con etiqueta ```Ciudad``` y de tipo Carácter. El campo será de sólo lectura, no almacenado y se calculará a partir del vampo base ```city```, de modo que el valor calculado será el resultado de convertir ```city``` a minúsculas, excepto la primera letra de cada palabra, que estará en mayúsculas.
+1. Además de haber incorporado un nuevo campo personalizado en el modelo de datos de iniciativas, crearemos un campo personalizado ```x_city_sanitized```, con etiqueta ```Ciudad``` y de tipo Carácter. El campo será de sólo lectura, no almacenado y se calculará a partir del vampo base ```city```, de modo que el valor calculado será el resultado de convertir ```city``` a minúsculas, excepto la primera letra de cada palabra, que estará en mayúsculas.
+   ![Creamos el campo x_city_sanitized](./fotos/casa/012.png)
 2. Se deben incorporar los nuevos **campos personalizados** en las vistas de listado (tree) del menú **CRM > Leads** y kanban del menú **CRM > Ventas > Mi flujo**. Configura el campo ```x_url_imagen``` con el atributo ```widget="image_url"```. En la vista listado (tree), queremos que el campo ```x_url_imagen``` pueda ser ocultado por el usuario.
-3. El campo ```x_utl_imagen``` también se incluirá en la vista **formulario** de iniciativas, de manera que se pueda visualizar y editar en una nueva pestaña, "Imágenes" situada antes de "Notas internas", con un aspecto como el siguiente:
-![Creacion base de datos](./fotos/canvas.png)
+   1. Incorporamos los campos en las vistas de listado:
+   ![Editamos los campos en las vistas de listado](./fotos/casa/013.png)
+   ![Añadimos los campos en las vistas de listado](./fotos/casa/014.png)
+   ![Comprobamos las vistas de listado](./fotos/casa/015.png)
+   2. Oncorporamos los campos en las vistas de kanban:
+   ![Editamos los campos en las vistas de kanban](./fotos/casa/016.png)
+   ![Añadimos los campos en las vistas de kanban](./fotos/casa/017.png)
+3. El campo ```x_url_imagen``` también se incluirá en la vista **formulario** de iniciativas, de manera que se pueda visualizar y editar en una nueva pestaña, "Imágenes" situada antes de "Notas internas", con un aspecto como el siguiente:
+![Imagen de ejemplo](./fotos/canvas.png)
+
+![paso 1](./fotos/casa/018.png)
+![paso 2](./fotos/casa/019.png)
 
 ## Configuración del flujo de CRM
 1. Crearemos dos nuevas etapas:
-   1. **Solvencia:** entre las capas de Calificación y Propuesta con una rpobabilidad del 35%.
+   ![crear nueva etapa](./fotos/casa/020.png)
+   ![etapas creadas](./fotos/casa/021.png)
+   Instalamos el modulo ```Reglas de automatización```.
+   ![crear nueva etapa](./fotos/casa/022.png)
+   Creamos una nueva Actividad programada para cada nueva etapa
+   ![crear nueva etapa](./fotos/casa/023.png)
+   1. **Solvencia:** entre las capas de Calificación y Propuesta con una probabilidad del 35%.
+   ![crear actividad programada](./fotos/casa/024.png)
+   ![Ver nueva actividad programada](./fotos/casa/025.png)
+   
    2. **Negociación:** que estará entre Propuesta y Ganada con una probabilidad del 75%.
+   ![crear actividad programada](./fotos/casa/026.png)
+   ![ver nueva actividad programada](./fotos/casa/027.png)
+   
+![ver actividades programadas](./fotos/casa/028.png)
+
 2. El equipo de preventa gestionará las etapas iniciales y no podrá gestionar las etapas de Negociación y Ganado. 
 3. El equipo de Ventas gestionará solamente las etapas de Negociación y Ganado.
 4. Se valorará que la probabilidad de las opertunidades en las etapas de Solvencia y Negociación cambie automáticamente al cambiar de estado.
